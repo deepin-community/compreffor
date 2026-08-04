@@ -1,19 +1,30 @@
-Description: Remove setuptools_git_ls_files as install-req as this is un-needed
-Author: Nilesh Patra <nilesh@debian.org>
-Last-Update: 2022-11-16
+From: Nilesh Patra <nilesh@debian.org>
+Date: Fri, 25 Oct 2024 15:07:04 -0400
+Subject: Remove setuptools_git_ls_files as install-req as this is un-needed
+
+Last-Update: 2024-10-25
+---
+ pyproject.toml | 1 -
+ setup.py       | 2 +-
+ 2 files changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pyproject.toml b/pyproject.toml
+index b24e0d7..fb39093 100644
 --- a/pyproject.toml
 +++ b/pyproject.toml
-@@ -3,7 +3,6 @@
-     "setuptools",
+@@ -5,7 +5,6 @@ requires = [
+     "setuptools; platform_python_implementation != 'PyPy'",
      "wheel",
      "setuptools_scm",
 -    "setuptools_git_ls_files",
      "cython",
  ]
  
+diff --git a/setup.py b/setup.py
+index ed94285..2a901f1 100644
 --- a/setup.py
 +++ b/setup.py
-@@ -152,7 +152,7 @@
+@@ -152,7 +152,7 @@ setup_params = dict(
          'build_ext': custom_build_ext,
      },
      setup_requires=(
